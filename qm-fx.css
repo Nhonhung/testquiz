@@ -1,0 +1,187 @@
+/* qm-fx.css — Nâng cấp giao diện khung trò chơi, các ô chế độ & ô đáp án (GPU-first, hỗ trợ zls-lite & reduced-motion) */
+:root {
+  --fx-glow-v: rgba(139, 92, 246, 0.28);
+  --fx-glow-c: rgba(34, 211, 238, 0.24);
+  --fx-shine: rgba(255, 255, 255, 0.10);
+}
+body.light {
+  --fx-glow-v: rgba(124, 58, 237, 0.16);
+  --fx-glow-c: rgba(6, 182, 212, 0.16);
+  --fx-shine: rgba(124, 58, 237, 0.08);
+}
+
+/* Khoảng đệm cuối màn hình để thanh nhạc #zm & nút con trỏ không che khuất nút dưới cùng */
+#app > .screen {
+  padding-bottom: 76px;
+}
+
+/* Khung kính chính của trò chơi: chiều sâu viền ánh kim nhẹ */
+#app .glass {
+  position: relative;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  box-shadow:
+    0 18px 46px -18px rgba(4, 7, 24, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+body.light #app .glass {
+  border-color: rgba(124, 58, 237, 0.18);
+  box-shadow:
+    0 14px 36px -16px rgba(30, 41, 59, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Các ô chế độ chơi (menu-grid2 / menu-grid3b) */
+.menu-grid2 .btn,
+.menu-grid3b .btn,
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    border-color 0.22s ease,
+    background 0.22s ease;
+}
+
+.menu-grid2 .btn::before,
+.menu-grid3b .btn::before,
+.opt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--fx-x, 50%) var(--fx-y, 50%),
+    var(--fx-shine),
+    transparent 72%
+  );
+  transition: opacity 0.2s ease;
+  z-index: 0;
+}
+
+.menu-grid2 .btn:hover::before,
+.menu-grid3b .btn:hover::before,
+.opt:hover:not(.opt-disabled)::before {
+  opacity: 1;
+}
+
+.menu-grid2 .btn:hover,
+.menu-grid3b .btn:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow:
+    0 12px 26px -10px var(--fx-glow-v),
+    0 0 0 1px rgba(167, 139, 250, 0.42);
+}
+
+.stat-card {
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  background: linear-gradient(160deg, rgba(124, 58, 237, 0.08), rgba(6, 182, 212, 0.04));
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(103, 232, 249, 0.38);
+  box-shadow: 0 10px 24px -12px var(--fx-glow-c);
+}
+
+/* Ô đáp án câu hỏi (.opt): nổi 3D nhẹ, phím A/B/C/D sắc nét, hiệu ứng đúng/sai sống động */
+.opt {
+  border-radius: 14px;
+  border: 1.5px solid rgba(148, 163, 184, 0.2);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018));
+  box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.2s ease;
+}
+body.light .opt {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 255, 0.78));
+  border-color: rgba(124, 58, 237, 0.16);
+}
+
+.opt > * {
+  position: relative;
+  z-index: 1;
+}
+
+.opt:hover:not(.opt-disabled) {
+  transform: translate3d(5px, -2px, 0);
+  border-color: rgba(167, 139, 250, 0.75);
+  background: linear-gradient(145deg, rgba(124, 58, 237, 0.13), rgba(6, 182, 212, 0.07));
+  box-shadow:
+    0 10px 24px -10px rgba(124, 58, 237, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+body.light .opt:hover:not(.opt-disabled) {
+  background: linear-gradient(145deg, rgba(124, 58, 237, 0.10), rgba(6, 182, 212, 0.06));
+}
+
+.opt:active:not(.opt-disabled) {
+  transform: scale(0.985);
+}
+
+.opt:hover:not(.opt-disabled) .opt-key {
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  color: #fff;
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.45);
+}
+
+.opt.opt-correct {
+  border-color: #10b981 !important;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.10)) !important;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 10px 28px -8px rgba(16, 185, 129, 0.5) !important;
+}
+
+.opt.opt-wrong {
+  border-color: #f43f5e !important;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(239, 68, 68, 0.08)) !important;
+  box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.3), 0 10px 24px -8px rgba(244, 63, 94, 0.4) !important;
+}
+
+/* Sóng gợn khi bấm vào các ô (ripple GPU) */
+.qm-cell-rip {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.38), rgba(34, 211, 238, 0.12) 60%, transparent 72%);
+  transform: translate(-50%, -50%) scale(0);
+  animation: qmCellRip 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 0;
+}
+@keyframes qmCellRip {
+  to {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Tối ưu cho máy yếu (zls-lite) & giảm chuyển động */
+html.zls-lite .menu-grid2 .btn::before,
+html.zls-lite .menu-grid3b .btn::before,
+html.zls-lite .opt::before,
+html.zls-lite .qm-cell-rip {
+  display: none !important;
+}
+html.zls-lite #app .glass,
+html.zls-lite .opt {
+  box-shadow: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-grid2 .btn,
+  .menu-grid3b .btn,
+  .opt,
+  .opt-key,
+  .stat-card {
+    transition: none !important;
+    transform: none !important;
+  }
+  .qm-cell-rip {
+    display: none !important;
+  }
+}

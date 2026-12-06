@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/quizgame.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/duel?action=cron",
+      "schedule": "0 20 * * *"
+    }
+  ]
+}
