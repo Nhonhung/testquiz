@@ -24,7 +24,7 @@ function isPinnedRowValid(mine) {
 
 module.exports = G.withFlush(async (req, res) => {
   const c = G.makeCtx(req);
-  if (!c) { console.error('[status] THIẾU ENV: cần DATABASE_URL (Neon) hoặc NEON_URL + NEON_SERVICE_KEY trong Vercel (Production) rồi Redeploy'); return res.status(500).json({ error: 'missing env', need: ['DATABASE_URL'] }); }
+  if (!c) { console.error('[status] THIẾU ENV → DATABASE_URL=' + (process.env.DATABASE_URL ? 'có' : 'KHÔNG') + ', NEON_URL=' + (process.env.NEON_URL ? 'có' : 'không') + ', NEON_SERVICE_KEY=' + (process.env.NEON_SERVICE_KEY ? 'có' : 'không') + '. Hãy đặt DATABASE_URL (Neon, Production) rồi Redeploy'); return res.status(500).json({ error: 'missing env', need: ['DATABASE_URL'] }); }
   res.setHeader('Cache-Control', 'no-store');
   const ip = c.ip || '';
 
