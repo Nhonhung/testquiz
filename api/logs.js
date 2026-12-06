@@ -1,3 +1,4 @@
+require('./_lib/env');
 // GET /api/logs     — đọc log (cần header x-log-pass)
 // DELETE /api/logs  — xóa log (cần header x-log-pass)
 //   ?id=...   → xóa 1 lượt theo id

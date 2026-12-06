@@ -1,3 +1,4 @@
+require('./_lib/env');
 // POST /api/discord — QUIZGAME BOT (bot Discord RIÊNG của quizgame, KHÔNG dùng chung với bot của web Git)
 // Lệnh có tiền tố q: /qlog /qtimkiem /qstatus /qbans /qban /qunban /qrename /qunrename /qxoa /qexport /qthongke /qwhoami /qhelp /qbandevice /qunbandevice /qwhitelist /qunwhitelist /qfreename
 // Env (đặt ở project Vercel của QUIZGAME): DISCORD_PUBLIC_KEY, DISCORD_ADMIN_IDS, SUPABASE_URL, SUPABASE_SERVICE_KEY, DISCORD_ADMIN_WEBHOOK

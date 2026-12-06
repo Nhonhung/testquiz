@@ -1,3 +1,4 @@
+require('./env');
 // api/_lib/guard.js — DÙNG CHUNG cho log.js / status.js / bans.js / files.js / views.js
 //  • Kiểm tra tên: phải có 11A1 + mọi từ còn lại thuộc CÙNG MỘT người trong danh sách lớp
 //  • Tên được GHIM vào mã thiết bị (vid), không phụ thuộc IP. 1 tên ↔ 1 vid, trừ khi danh sách lớp thật sự có đủ người trùng tên

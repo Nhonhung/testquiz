@@ -1,3 +1,4 @@
+require('./_lib/env');
 // /api/announce — quản lý THÔNG BÁO (chỉ OP: header x-log-pass = LOG_PASS)
 //   GET    ?all=1        → { ann: [...] } toàn bộ lịch sử (mới nhất trước)
 //   POST   {title, body, icon, style, color, anim, pos, duration_ms, sound, repeat_mode, expires_in_min}  → tạo + phát cho mọi người

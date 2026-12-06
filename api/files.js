@@ -1,3 +1,4 @@
+require('./_lib/env');
 // QUIZGAME — nhật ký FILE do người dùng tạo ra (bộ đề JSON)
 //
 //   POST   /api/files            (công khai — web tự gọi khi người dùng Lưu / Tải JSON; KHÔNG trả dữ liệu về)

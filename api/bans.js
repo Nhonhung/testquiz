@@ -1,3 +1,4 @@
+require('./_lib/env');
 // Quản lý ban (cần header x-log-pass, giống /api/logs)
 //  GET                                  -> { bans:[còn hiệu lực], flags:[chờ nhập lại tên] }
 //  POST {ip, reason, amount, unit, forever, visitor_name}   -> ban / sửa ban IP (ghi via='admin'; hàng cũ không phải 'admin' bị bỏ qua) (unit: second|minute|hour|day|week|month|year)

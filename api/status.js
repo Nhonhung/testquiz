@@ -24,7 +24,7 @@ function isPinnedRowValid(mine) {
 
 module.exports = G.withFlush(async (req, res) => {
   const c = G.makeCtx(req);
-  if (!c) return res.status(500).json({ error: 'missing env' });
+  if (!c) { console.error('[status] THIẾU ENV: cần NEON_URL và NEON_SERVICE_KEY (hoặc SUPABASE_URL/SUPABASE_SERVICE_KEY) trong Vercel (Production) rồi Redeploy'); return res.status(500).json({ error: 'missing env', need: ['NEON_URL', 'NEON_SERVICE_KEY'] }); }
   res.setHeader('Cache-Control', 'no-store');
   const ip = c.ip || '';
 
