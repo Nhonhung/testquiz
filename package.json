@@ -1,4 +1,7 @@
 {
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@neon/config": "^1.14.17",
     "@neon/env": "^2.1.20"
